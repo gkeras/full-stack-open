@@ -2,7 +2,21 @@ import { useState } from 'react'
 
 const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>
 
-const Display = ({ label, value }) => <p>{label} {value}</p>
+const Statistics = ({ good, neutral, bad }) => {
+  const all = good + neutral + bad
+  const average = (good - bad) / all
+  const positive = (good / all) * 100
+  return (
+    <>
+      <p>good {good}</p>
+      <p>neutral {neutral}</p>
+      <p>bad {bad}</p>
+      <p>all {all}</p>
+      <p>average {average}</p>
+      <p>positive {positive}%</p>
+    </>
+  )
+}
 
 const App = () => {
   const [opinions, setOpinions] = useState({good: 0, neutral: 0, bad: 0})
@@ -13,10 +27,6 @@ const App = () => {
     }))
   }
 
-  const all = opinions.good + opinions.neutral + opinions.bad
-  const average = (opinions.good - opinions.bad)/all
-  const positive = (opinions.good/all)*100
-
   return (
     <div>
       <h1>give feedback</h1>
@@ -24,12 +34,7 @@ const App = () => {
       <Button onClick={handleVote('neutral')} text="neutral" />
       <Button onClick={handleVote('bad')} text="bad" />
       <h2>statistics</h2>
-      <Display label="good" value={opinions.good} />
-      <Display label="neutral" value={opinions.neutral} />
-      <Display label="bad" value={opinions.bad} />
-      <Display label="all" value={all} />
-      <Display label="average" value={average} />
-      <Display label="positive" value={positive + "%"} />
+      <Statistics good={opinions.good} neutral={opinions.neutral} bad={opinions.bad} />
     </div>
   )
 }
